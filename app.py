@@ -17,6 +17,7 @@ from PIL import Image
 import torchvision.transforms as transforms
 import io
 from fastapi.middleware.cors import CORSMiddleware
+app = FastAPI(title="MNIST Digit Predictor API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -59,7 +60,7 @@ model.eval()
 # --------------------------------------------------
 # FastAPI App
 # --------------------------------------------------
-app = FastAPI(title="MNIST Digit Predictor API")
+
 
 # Image preprocessing (same as training)
 transform = transforms.Compose([
